@@ -45,7 +45,7 @@
 Summary:	JDBC driver for PostgreSQL
 Name:		postgresql-jdbc
 Version:	42.2.3
-Release:	1%{?dist}
+Release:	3%{?dist}
 License:	BSD
 URL:		http://jdbc.postgresql.org/
 
@@ -60,6 +60,7 @@ Source1:	https://github.com/pgjdbc/pgjdbc-parent-poms/archive/REL%parent_ver/pgj
 # disable test that makes unpredictable assumptions about non-routable IPs
 # See https://github.com/pgjdbc/pgjdbc/issues/556
 Patch0:         disable-ConnectTimeoutTest.patch
+Patch1:         fix-XXE-vulnerability.patch
 
 BuildArch:	noarch
 BuildRequires:	java-devel >= 1.8
@@ -73,6 +74,7 @@ BuildRequires:	classloader-leak-test-framework
 
 BuildRequires:	mvn(com.ongres.scram:client)
 BuildRequires:	mvn(org.apache.maven.plugins:maven-clean-plugin)
+
 
 %if %runselftest
 BuildRequires:	postgresql-contrib
@@ -104,6 +106,7 @@ mv pgjdbc-REL%version/* .
 mv pgjdbc-parent-poms-REL%parent_ver pgjdbc-parent-poms
 
 %patch0 -p1
+%patch1 -p1
 
 # remove any binary libs
 find -name "*.jar" -or -name "*.class" | xargs rm -f
@@ -180,6 +183,12 @@ opts="-f"
 
 
 %changelog
+* Wed Jul 22 2020 Ondrej Dubaj <odubaj@redhat.com> - 42.2.3-3
+- fixed XXE vulnerability unit test
+
+* Tue Jul 14 2020 Ondrej Dubaj <odubaj@redhat.com> - 42.2.3-2
+- fixed XXE vulnerability (CVE-2020-13692)
+
 * Fri Jul 13 2018 Pavel Raiskup <praiskup@redhat.com> - 42.2.3-1
 - new upstream release (rhbz#1600759)
 
