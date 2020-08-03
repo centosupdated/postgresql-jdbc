@@ -34,7 +34,7 @@
 Summary:	JDBC driver for PostgreSQL
 Name:		postgresql-jdbc
 Version:	9.2.1002
-Release:	6%{?dist}
+Release:	8%{?dist}
 # ASL 2.0 applies only to postgresql-jdbc.pom file, the rest is BSD
 License:	BSD and ASL 2.0
 Group:		Applications/Databases
@@ -47,9 +47,11 @@ Source1:	%{name}.pom
 # patches are self-documented inside the files
 Patch1:		postgresql-jdbc-9.2.1002-version-compare.patch
 Patch2:		postgresql-jdbc-9.2.1002-getIndexInfo-and-9.6-server.patch
+Patch3:		fix-XXE-vulnerability.patch
 
 BuildArch:	noarch
-BuildRequires:	java-devel
+BuildRequires:	java-1.7.0-openjdk-devel
+BuildRequires:	java-1.7.0-openjdk
 BuildRequires:	jpackage-utils
 BuildRequires:	ant
 BuildRequires:	ant-junit
@@ -79,6 +81,7 @@ rmdir %{name}-%{upstreamver}.src
 
 %patch1 -p1 -b .version
 %patch2 -p1 -b .getIndexInfo
+%patch3 -p1
 
 # remove any binary libs
 find -name "*.jar" -or -name "*.class" | xargs rm -f
@@ -130,6 +133,12 @@ install -d build/publicapi docs/%{name}
 %doc %{_javadocdir}/%{name}
 
 %changelog
+* Tue Jul 28 2020 Ondrej Dubaj <odubaj@redhat.com> - 9.2.1002-8
+- require explicitly jdk-1.7 due to ABI bytecode compatibility
+
+* Fri Jul 24 2020 Ondrej Dubaj <odubaj@redhat.com> - 9.2.1002-7
+- fixed XXE vulnerability (CVE-2020-13692)
+
 * Fri Apr 20 2018 Pavel Raiskup <praiskup@redhat.com> - 9.2.1002-6
 - fix incompatibility with 9.6+ (rhbz#1547424)
 - it's unnecessary to depend on whole java (rhbz#1406931)
