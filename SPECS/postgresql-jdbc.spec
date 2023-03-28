@@ -48,12 +48,13 @@
 
 Summary:	JDBC driver for PostgreSQL
 Name:		postgresql-jdbc
-Version:  42.2.18
-Release:	5%{?dist}
+Version:  42.2.27
+Release:	1%{?dist}
 License:	BSD
 URL:		http://jdbc.postgresql.org/
 
 Source0:	https://repo1.maven.org/maven2/org/postgresql/postgresql/%{version}/postgresql-%{version}-jdbc-src.tar.gz
+
 Provides:	pgjdbc = %version-%release
 
 BuildArch:	noarch
@@ -164,6 +165,13 @@ opts="-f"
 
 
 %changelog
+* Tue Jan 03 2023 Zuzana Miklankova <zmiklank@redhat.com> - 42.2.27-1
+- rebase to 42.2.27
+- fix for CVE-2022-41946
+
+* Tue Oct 11 2022 Zuzana Miklankova <zmiklank@redhat.com> - 42.2.18-6
+- fix for CVE-2022-31197
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com>
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
