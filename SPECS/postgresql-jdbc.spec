@@ -48,13 +48,12 @@
 
 Summary:	JDBC driver for PostgreSQL
 Name:		postgresql-jdbc
-Version:  42.2.18
-Release:	6%{?dist}
+Version:  42.2.27
+Release:	1%{?dist}
 License:	BSD
 URL:		http://jdbc.postgresql.org/
 
 Source0:	https://repo1.maven.org/maven2/org/postgresql/postgresql/%{version}/postgresql-%{version}-jdbc-src.tar.gz
-Patch0:	postgresql-jdbc-CVE-2022-31197.patch
 
 Provides:	pgjdbc = %version-%release
 
@@ -99,8 +98,6 @@ This package contains the API Documentation for %{name}.
 %setup -c -q
 
 mv postgresql-%{version}-jdbc-src/* .
-
-%patch0 -p1
 
 # remove any binary libs
 find -type f \( -name "*.jar" -or -name "*.class" \) | xargs rm -f
@@ -168,6 +165,10 @@ opts="-f"
 
 
 %changelog
+* Tue Jan 03 2023 Zuzana Miklankova <zmiklank@redhat.com> - 42.2.27-1
+- rebase to 42.2.27
+- fix for CVE-2022-41946
+
 * Tue Oct 11 2022 Zuzana Miklankova <zmiklank@redhat.com> - 42.2.18-6
 - fix for CVE-2022-31197
 
